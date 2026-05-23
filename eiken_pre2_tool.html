@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<!-- saved from url=(0054)file:///Users/akimotokayo/Downloads/preview%20(4).html -->
+<html lang="ja"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>英検準2級 90日合格対策ツール</title>
+  <style>
+    :root{
+      --navy:#17365d;
+      --blue:#2b6cb0;
+      --light-blue:#ebf8ff;
+      --green:#38a169;
+      --red:#e53e3e;
+      --orange:#dd6b20;
+      --gray:#4a5568;
+      --line:#e2e8f0;
+      --bg:#f7fafc;
+      --white:#ffffff;
+    }
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Noto Sans JP",Arial,sans-serif;
+      background:var(--bg);
+      color:#2d3748;
+      line-height:1.6;
+    }
+    .wrap{
+      max-width:1100px;
+      margin:0 auto;
+      padding:16px;
+    }
+    .app{
+      background:var(--white);
+      border-radius:18px;
+      box-shadow:0 6px 24px rgba(0,0,0,.08);
+      padding:22px;
+    }
+    h1{
+      text-align:center;
+      color:var(--navy);
+      font-size:clamp(1.35rem,4vw,2rem);
+      margin:0 0 6px;
+    }
+    .sub{
+      text-align:center;
+      color:var(--gray);
+      font-size:.95rem;
+      margin-bottom:18px;
+    }
+    .notice{
+      background:#fffaf0;
+      border:1px solid #fbd38d;
+      color:#744210;
+      padding:12px;
+      border-radius:12px;
+      font-size:.9rem;
+      margin-bottom:14px;
+    }
+    .top-grid{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:14px;
+      margin-bottom:14px;
+    }
+    .panel{
+      background:#f8fafc;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:14px;
+    }
+    .panel h2{
+      margin:0 0 10px;
+      font-size:1rem;
+      color:var(--navy);
+    }
+    label{
+      display:block;
+      font-weight:700;
+      font-size:.86rem;
+      color:var(--gray);
+      margin-bottom:4px;
+    }
+    input[type="date"], select, textarea{
+      width:100%;
+      border:1px solid #cbd5e0;
+      border-radius:10px;
+      padding:10px;
+      font-size:1rem;
+      background:white;
+    }
+    textarea{min-height:110px; resize:vertical;}
+    .btn{
+      border:none;
+      background:var(--blue);
+      color:white;
+      border-radius:10px;
+      padding:10px 14px;
+      font-weight:700;
+      cursor:pointer;
+      margin:4px 4px 4px 0;
+    }
+    .btn.secondary{background:#edf2f7;color:#2d3748;border:1px solid #cbd5e0;}
+    .btn.green{background:var(--green);}
+    .btn.orange{background:var(--orange);}
+    .btn.red{background:var(--red);}
+    .btn:disabled{opacity:.5;cursor:not-allowed;}
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:8px;
+    }
+    .stat{
+      background:white;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:10px;
+      text-align:center;
+    }
+    .stat strong{
+      display:block;
+      font-size:1.2rem;
+      color:var(--navy);
+    }
+    .phase-tabs{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:8px;
+      margin:14px 0;
+    }
+    .phase-tab{
+      border:2px solid #cbd5e0;
+      background:#edf2f7;
+      padding:10px;
+      border-radius:12px;
+      font-weight:800;
+      cursor:pointer;
+      text-align:center;
+      font-size:.9rem;
+    }
+    .phase-tab.active{
+      background:var(--blue);
+      color:white;
+      border-color:var(--blue);
+    }
+    .calendar{
+      background:#f8fafc;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px;
+      margin-bottom:14px;
+    }
+    .calendar-title{
+      color:var(--blue);
+      font-weight:800;
+      margin-bottom:8px;
+    }
+    .day-grid{
+      display:grid;
+      grid-template-columns:repeat(10,1fr);
+      gap:6px;
+      max-height:150px;
+      overflow:auto;
+      padding:2px;
+    }
+    .day-btn{
+      background:white;
+      border:1px solid #cbd5e0;
+      border-radius:8px;
+      padding:8px 2px;
+      font-size:.75rem;
+      font-weight:700;
+      cursor:pointer;
+      position:relative;
+    }
+    .day-btn.active{background:#3182ce;color:white;border-color:#3182ce;}
+    .day-btn.done{background:#c6f6d5;border-color:#68d391;color:#22543d;}
+    .day-btn.active.done{background:#2b6cb0;color:white;}
+    .main-layout{
+      display:grid;
+      grid-template-columns:210px 1fr;
+      gap:16px;
+    }
+    .sidebar{
+      background:#f8fafc;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:10px;
+      max-height:560px;
+      overflow:auto;
+    }
+    .q-node{
+      width:100%;
+      display:block;
+      text-align:left;
+      background:white;
+      border:1px solid var(--line);
+      border-radius:10px;
+      padding:10px;
+      margin-bottom:7px;
+      cursor:pointer;
+      font-weight:700;
+      font-size:.86rem;
+    }
+    .q-node.active{background:var(--light-blue);border-color:#4299e1;color:#2b6cb0;}
+    .q-node.correct{border-left:6px solid var(--green);}
+    .q-node.incorrect{border-left:6px solid var(--red);}
+    .workspace{
+      min-width:0;
+    }
+    .day-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+      color:var(--gray);
+      font-weight:800;
+      margin-bottom:8px;
+    }
+    .tag{
+      display:inline-block;
+      font-size:.78rem;
+      padding:4px 8px;
+      border-radius:999px;
+      background:#edf2f7;
+      color:#2d3748;
+      margin-left:4px;
+    }
+    .qbox{
+      background:var(--navy);
+      color:white;
+      border-radius:14px;
+      padding:18px;
+      font-size:1.02rem;
+      white-space:pre-wrap;
+      margin-bottom:12px;
+    }
+    .options button{
+      display:block;
+      width:100%;
+      text-align:left;
+      background:white;
+      border:2px solid var(--line);
+      border-radius:12px;
+      padding:13px;
+      margin-bottom:8px;
+      cursor:pointer;
+      font-weight:700;
+      font-size:.96rem;
+    }
+    .options button:hover{background:#f8fafc;}
+    .options button.selected-correct{background:#c6f6d5;border-color:var(--green);}
+    .options button.selected-wrong{background:#fed7d7;border-color:var(--red);}
+    .explain{
+      display:none;
+      border-radius:12px;
+      padding:14px;
+      margin-top:10px;
+    }
+    .explain.correct{display:block;background:#c6f6d5;color:#22543d;border:2px solid var(--green);}
+    .explain.incorrect{display:block;background:#fed7d7;color:#742a2a;border:2px solid var(--red);}
+    .writing-card{
+      display:none;
+      background:#f8fafc;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:14px;
+      margin-top:12px;
+    }
+    .writing-card.active{display:block;}
+    .small{
+      font-size:.86rem;
+      color:var(--gray);
+    }
+    .prompt-box{
+      white-space:pre-wrap;
+      background:white;
+      border:1px dashed #a0aec0;
+      border-radius:12px;
+      padding:12px;
+      margin-top:10px;
+      font-size:.9rem;
+    }
+    @media(max-width:760px){
+      .app{padding:14px;border-radius:0;}
+      .wrap{padding:0;}
+      .top-grid{grid-template-columns:1fr;}
+      .stats{grid-template-columns:repeat(2,1fr);}
+      .phase-tabs{grid-template-columns:1fr;}
+      .day-grid{grid-template-columns:repeat(5,1fr);max-height:220px;}
+      .main-layout{grid-template-columns:1fr;}
+      .sidebar{
+        display:grid;
+        grid-template-columns:repeat(2,1fr);
+        max-height:none;
+      }
+      .q-node{font-size:.82rem;padding:9px;margin:4px;}
+      .day-header{align-items:flex-start;}
+      .btn{width:100%;margin:5px 0;}
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="app">
+    <h1>🎯 英検準2級 90日合格対策ツール</h1>
+    <div class="sub">進捗保存・正答率・間違い復習・今日の学習・英作文添削プロンプト対応</div>
+
+    <div class="notice">
+      このツールは家庭学習用のオリジナル練習ツールです。英検公式の過去問そのものではありません。過去問演習は、必ず公式過去問・市販問題集と併用してください。
+    </div>
+
+    <div class="top-grid">
+      <div class="panel">
+        <h2>今日の学習</h2>
+        <label for="start-date">学習開始日</label>
+        <input type="date" id="start-date">
+        <button class="btn" onclick="saveStartDate()">開始日を保存</button>
+        <button class="btn green" onclick="jumpToday()">今日のDayへ移動</button>
+        <button class="btn secondary" onclick="reviewWrong()">間違えた問題だけ復習</button>
+        <button class="btn red" onclick="resetAll()">記録をリセット</button>
+        <p id="today-msg" class="small">開始日を設定すると、開いた日に今日のDayが自動表示されます。</p>
+      </div>
+
+      <div class="panel">
+        <h2>学習記録</h2>
+        <div class="stats">
+          <div class="stat"><strong id="stat-answered">3</strong><span>解答数</span></div>
+          <div class="stat"><strong id="stat-correct">2</strong><span>正解数</span></div>
+          <div class="stat"><strong id="stat-rate">67%</strong><span>正答率</span></div>
+          <div class="stat"><strong id="stat-wrong">1</strong><span>復習候補</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-tabs">
+      <button class="phase-tab active" id="phase-1" onclick="switchPhase(1)">1ヶ月目<br>基礎＋短文読解</button>
+      <button class="phase-tab" id="phase-2" onclick="switchPhase(2)">2ヶ月目<br>長文＋Eメール</button>
+      <button class="phase-tab" id="phase-3" onclick="switchPhase(3)">3ヶ月目<br>模試＋面接準備</button>
+    </div>
+
+    <div class="calendar">
+      <div class="calendar-title" id="calendar-title">第1ヶ月目のカレンダー（日付を選択）</div>
+      <div class="day-grid" id="day-grid"><button class="day-btn active">Day 1</button><button class="day-btn">Day 2</button><button class="day-btn">Day 3</button><button class="day-btn">Day 4</button><button class="day-btn">Day 5</button><button class="day-btn">Day 6</button><button class="day-btn">Day 7</button><button class="day-btn">Day 8</button><button class="day-btn">Day 9</button><button class="day-btn">Day 10</button><button class="day-btn">Day 11</button><button class="day-btn">Day 12</button><button class="day-btn">Day 13</button><button class="day-btn">Day 14</button><button class="day-btn">Day 15</button><button class="day-btn">Day 16</button><button class="day-btn">Day 17</button><button class="day-btn">Day 18</button><button class="day-btn">Day 19</button><button class="day-btn">Day 20</button><button class="day-btn">Day 21</button><button class="day-btn">Day 22</button><button class="day-btn">Day 23</button><button class="day-btn">Day 24</button><button class="day-btn">Day 25</button><button class="day-btn">Day 26</button><button class="day-btn">Day 27</button><button class="day-btn">Day 28</button><button class="day-btn">Day 29</button><button class="day-btn">Day 30</button></div>
+    </div>
+
+    <div class="main-layout">
+      <div class="sidebar" id="sidebar"><button class="q-node active correct">1. 単語</button><button class="q-node incorrect">2. 熟語</button><button class="q-node correct">3. 文法</button><button class="q-node">4. 文法</button><button class="q-node">5. 短文読解</button><button class="q-node">6. 単語</button><button class="q-node">7. 単語</button><button class="q-node">8. 熟語</button><button class="q-node">9. 文法</button><button class="q-node">10. 文法</button></div>
+
+      <div class="workspace">
+        <div class="day-header">
+          <div id="day-header">Day 1 - 第1問</div>
+          <div>
+            <span class="tag" id="skill-tag">単語</span>
+            <span class="tag" id="level-tag">準2級</span>
+          </div>
+        </div>
+
+        <div class="qbox" id="qbox">She was very (　　) after running for thirty minutes.</div>
+
+        <div class="options" id="options"><button>1. tired</button><button>2. famous</button><button>3. quiet</button><button>4. careful</button></div>
+        <div id="explain" class="explain"></div>
+
+        <div class="writing-card" id="writing-card">
+          <h2>英作文・Eメール練習</h2>
+          <p class="small">ここに自分の英文を書いて「添削プロンプトを作成」を押すと、ChatGPTに貼るための文章が作れます。</p>
+          <textarea id="writing-answer" placeholder="ここに英文を書いてください"></textarea>
+          <button class="btn orange" onclick="makeWritingPrompt()">添削プロンプトを作成</button>
+          <button class="btn secondary" onclick="copyPrompt()">プロンプトをコピー</button>
+          <div class="prompt-box" id="prompt-output"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "eiken_pre2_tool_v1";
+const START_KEY = "eiken_pre2_start_date_v1";
+
+const baseQuestions = [
+  {
+    type:"vocab", skill:"単語", phase:[1,2,3],
+    q:"The company decided to (　　) the project because it was losing too much money.",
+    options:["cancel","continue","create","collect"],
+    answer:0,
+    exp:"【正解：cancel】お金を失っていたので「プロジェクトを中止する」が自然です。cancel = 中止する。"
+  },
+  {
+    type:"vocab", skill:"単語", phase:[1,2,3],
+    q:"She was very (　　) after running for thirty minutes.",
+    options:["tired","famous","quiet","careful"],
+    answer:0,
+    exp:"【正解：tired】30分走った後なので「疲れていた」が自然です。"
+  },
+  {
+    type:"idiom", skill:"熟語", phase:[1,2,3],
+    q:"Please (　　) your shoes before entering the room.",
+    options:["take off","look for","give up","turn on"],
+    answer:0,
+    exp:"【正解：take off】靴を脱ぐ = take off your shoes。準2級では基本熟語の確認が大切です。"
+  },
+  {
+    type:"grammar", skill:"文法", phase:[1,2,3],
+    q:"This is the school (　　) my mother used to teach English.",
+    options:["where","which","who","whose"],
+    answer:0,
+    exp:"【正解：where】先行詞が場所で、後ろが完全な文なので関係副詞 where が自然です。"
+  },
+  {
+    type:"grammar", skill:"文法", phase:[1,2,3],
+    q:"If I (　　) you, I would talk to the teacher first.",
+    options:["were","am","will be","have been"],
+    answer:0,
+    exp:"【正解：were】If I were you, ... は「もし私があなたなら」という仮定法の定番表現です。"
+  },
+  {
+    type:"reading", skill:"短文読解", phase:[1,2,3],
+    q:"Many students use online dictionaries because they are fast and easy to use. However, teachers say students should also learn how to guess meanings from context.\n\nQuestion: What do teachers suggest?",
+    options:["Students should guess meanings from context.","Students should stop studying vocabulary.","Online dictionaries are always wrong.","Students should use only paper dictionaries."],
+    answer:0,
+    exp:"【正解：Students should guess meanings from context.】本文の teachers say ... learn how to guess meanings from context と一致します。"
+  },
+  {
+    type:"reading", skill:"長文読解", phase:[2,3],
+    q:"Ken joined a local volunteer group last summer. At first, he was nervous because he did not know anyone there. After a few weeks, he made new friends and learned how important it is to help people in his community.\n\nQuestion: What did Ken learn?",
+    options:["Helping people in his community is important.","Volunteer work is always easy.","He should not make new friends.","Summer is the best season."],
+    answer:0,
+    exp:"【正解：Helping people in his community is important.】最後の文 learned how important it is to help people in his community が根拠です。"
+  },
+  {
+    type:"listening", skill:"リスニング風", phase:[2,3],
+    q:"【音声読み上げ練習】\nListen to the sentence by pressing the button.\n\nA: Did you finish your science homework?\nB: Not yet. I need to read one more page.\n\nQuestion: What does B need to do?",
+    options:["Read one more page.","Finish lunch.","Call a friend.","Buy a notebook."],
+    answer:0,
+    exp:"【正解：Read one more page.】Bの I need to read one more page. が答えです。音声ボタンで英文を聞く練習にも使えます。"
+  },
+  {
+    type:"writing-email", skill:"Eメール", phase:[2,3],
+    q:"【Eメール問題】\nYou received the following email from your friend, Lisa.\n\nHi,\nI joined a cooking club at school. We make simple dishes after classes. I want to cook something for my family next week.\n\nPlease write a reply. In your reply, ask TWO questions about the underlined idea: cooking something for my family.\n\n目安：40〜50語",
+    options:["英作文として取り組む","後で取り組む","模範構成を見る","この問題を復習に入れる"],
+    answer:0,
+    exp:"【ポイント】Eメール問題では、相手の内容に自然に反応し、指定された内容について2つ質問することが重要です。例：What are you going to cook? / Who will help you? など。下の入力欄で練習できます。",
+    writing:true,
+    promptType:"email"
+  },
+  {
+    type:"writing-opinion", skill:"意見論述", phase:[2,3],
+    q:"【意見論述】\nDo you think students should use smartphones at school?\n\n自分の意見と理由を2つ書きましょう。目安：50〜60語",
+    options:["英作文として取り組む","後で取り組む","構成を確認する","この問題を復習に入れる"],
+    answer:0,
+    exp:"【ポイント】I think ... で意見を明確にし、First, ... / Second, ... で理由を2つ書くとまとまりやすくなります。",
+    writing:true,
+    promptType:"opinion"
+  },
+  {
+    type:"speaking", skill:"面接準備", phase:[3],
+    q:"【二次試験・面接練習】\nPlease look at this situation: A student is reading a book in the library.\n\nPractice answering:\n1. What is the student doing?\n2. Do you like reading books? Why or why not?",
+    options:["声に出して答えた","まだ練習する","質問を聞く","復習に入れる"],
+    answer:0,
+    exp:"【練習例】1. The student is reading a book. / 2. Yes, I do. I can learn many new things from books. のように、短くてもよいので文で答えましょう。"
+  }
+];
+
+let state = loadState();
+let currentPhase = 1;
+let currentDay = 1;
+let currentQIdx = 0;
+let reviewMode = false;
+let reviewList = [];
+
+function loadState(){
+  try{
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {answers:{}, dayDone:{}};
+  }catch(e){
+    return {answers:{}, dayDone:{}};
+  }
+}
+function saveState(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+function getQuestionSet(day){
+  let phase = day <= 30 ? 1 : day <= 60 ? 2 : 3;
+  let available = baseQuestions.filter(q => q.phase.includes(phase));
+  let set = [];
+  for(let i=0;i<10;i++){
+    set.push(available[(day + i) % available.length]);
+  }
+  return set;
+}
+function answerKey(day, idx){return `d${day}_q${idx}`;}
+
+function init(){
+  const savedStart = localStorage.getItem(START_KEY);
+  if(savedStart) document.getElementById("start-date").value = savedStart;
+  jumpToday(false);
+  updateStats();
+}
+function saveStartDate(){
+  const val = document.getElementById("start-date").value;
+  if(!val){alert("学習開始日を選んでください。"); return;}
+  localStorage.setItem(START_KEY, val);
+  jumpToday();
+}
+function calcTodayDay(){
+  const start = localStorage.getItem(START_KEY);
+  if(!start) return 1;
+  const s = new Date(start + "T00:00:00");
+  const t = new Date();
+  const today = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+  const diff = Math.floor((today - s) / (1000*60*60*24)) + 1;
+  return Math.min(Math.max(diff, 1), 90);
+}
+function jumpToday(showAlert=true){
+  const d = calcTodayDay();
+  currentDay = d;
+  currentPhase = d <= 30 ? 1 : d <= 60 ? 2 : 3;
+  currentQIdx = 0;
+  reviewMode = false;
+  renderAll();
+  const msg = localStorage.getItem(START_KEY) ? `今日は Day ${d} です。` : "開始日を設定すると、開いた日に今日のDayが自動表示されます。";
+  document.getElementById("today-msg").innerText = msg;
+  if(showAlert && localStorage.getItem(START_KEY)) alert(`今日は Day ${d} です。`);
+}
+function switchPhase(p){
+  currentPhase = p;
+  currentDay = (p-1)*30 + 1;
+  currentQIdx = 0;
+  reviewMode = false;
+  renderAll();
+}
+function selectDay(day){
+  currentDay = day;
+  currentPhase = day <= 30 ? 1 : day <= 60 ? 2 : 3;
+  currentQIdx = 0;
+  reviewMode = false;
+  renderAll();
+}
+function renderAll(){
+  renderTabs();
+  renderCalendar();
+  renderSidebar();
+  loadQuestion(currentQIdx);
+  updateStats();
+}
+function renderTabs(){
+  document.querySelectorAll(".phase-tab").forEach((b,i)=>b.classList.toggle("active", i+1===currentPhase));
+}
+function renderCalendar(){
+  const grid = document.getElementById("day-grid");
+  grid.innerHTML = "";
+  const start = (currentPhase-1)*30+1;
+  const end = currentPhase*30;
+  document.getElementById("calendar-title").innerText = `第${currentPhase}ヶ月目のカレンダー（日付を選択）`;
+  for(let i=start;i<=end;i++){
+    const b = document.createElement("button");
+    b.className = "day-btn" + (i===currentDay ? " active" : "") + (state.dayDone[i] ? " done" : "");
+    b.innerText = `Day ${i}`;
+    b.onclick = ()=>selectDay(i);
+    grid.appendChild(b);
+  }
+}
+function renderSidebar(){
+  const side = document.getElementById("sidebar");
+  side.innerHTML = "";
+  const qs = reviewMode ? reviewList.map(x => ({...baseQuestions[x.baseIdx], reviewDay:x.day, reviewIdx:x.idx})) : getQuestionSet(currentDay);
+  qs.forEach((q,i)=>{
+    const day = reviewMode ? q.reviewDay : currentDay;
+    const idx = reviewMode ? q.reviewIdx : i;
+    const rec = state.answers[answerKey(day,idx)];
+    const b = document.createElement("button");
+    b.className = "q-node" + (i===currentQIdx ? " active" : "") + (rec?.correct ? " correct" : rec && !rec.correct ? " incorrect" : "");
+    b.innerText = `${i+1}. ${q.skill}`;
+    b.onclick = ()=>loadQuestion(i);
+    side.appendChild(b);
+  });
+}
+function currentQuestions(){
+  if(reviewMode){
+    return reviewList.map(x => ({...baseQuestions[x.baseIdx], reviewDay:x.day, reviewIdx:x.idx}));
+  }
+  return getQuestionSet(currentDay);
+}
+function loadQuestion(idx){
+  currentQIdx = idx;
+  renderSidebar();
+  const qs = currentQuestions();
+  const q = qs[idx];
+  if(!q) return;
+  const day = reviewMode ? q.reviewDay : currentDay;
+  const qIndex = reviewMode ? q.reviewIdx : idx;
+
+  document.getElementById("day-header").innerText = reviewMode ? `間違い復習 - Day ${day} 第${qIndex+1}問` : `Day ${currentDay} - 第${idx+1}問`;
+  document.getElementById("skill-tag").innerText = q.skill;
+  document.getElementById("qbox").innerText = q.q;
+  const options = document.getElementById("options");
+  options.innerHTML = "";
+  document.getElementById("explain").className = "explain";
+  document.getElementById("explain").innerHTML = "";
+  document.getElementById("writing-card").classList.toggle("active", !!q.writing);
+  document.getElementById("prompt-output").innerText = "";
+  document.getElementById("writing-answer").value = "";
+
+  q.options.forEach((opt,i)=>{
+    const btn = document.createElement("button");
+    btn.innerText = `${i+1}. ${opt}`;
+    btn.onclick = ()=>checkAnswer(i, q, day, qIndex);
+    options.appendChild(btn);
+  });
+}
+function checkAnswer(selected, q, day, idx){
+  const correct = selected === q.answer;
+  state.answers[answerKey(day,idx)] = {
+    selected, correct, skill:q.skill, time:new Date().toISOString(), q:q.q.slice(0,80)
+  };
+  const qs = getQuestionSet(day);
+  const answeredToday = qs.every((_,i)=>state.answers[answerKey(day,i)]);
+  if(answeredToday) state.dayDone[day] = true;
+  saveState();
+
+  Array.from(document.getElementById("options").children).forEach((b,i)=>{
+    b.disabled = true;
+    if(i === q.answer) b.classList.add("selected-correct");
+    if(i === selected && !correct) b.classList.add("selected-wrong");
+  });
+  const exp = document.getElementById("explain");
+  exp.className = "explain " + (correct ? "correct" : "incorrect");
+  exp.innerHTML = `<h3>${correct ? "⭕ 正解！" : "❌ 不正解"}</h3><div>${q.exp}</div>`;
+  renderCalendar();
+  updateStats();
+}
+function updateStats(){
+  const records = Object.values(state.answers);
+  const answered = records.length;
+  const correct = records.filter(r=>r.correct).length;
+  const wrong = records.filter(r=>!r.correct).length;
+  const rate = answered ? Math.round(correct/answered*100) : 0;
+  document.getElementById("stat-answered").innerText = answered;
+  document.getElementById("stat-correct").innerText = correct;
+  document.getElementById("stat-rate").innerText = rate + "%";
+  document.getElementById("stat-wrong").innerText = wrong;
+}
+function reviewWrong(){
+  reviewList = [];
+  Object.entries(state.answers).forEach(([key, rec])=>{
+    if(rec.correct) return;
+    const m = key.match(/^d(\d+)_q(\d+)$/);
+    if(!m) return;
+    const day = Number(m[1]);
+    const idx = Number(m[2]);
+    const q = getQuestionSet(day)[idx];
+    const baseIdx = baseQuestions.findIndex(x => x.q === q.q);
+    if(baseIdx >= 0) reviewList.push({day, idx, baseIdx});
+  });
+  if(reviewList.length === 0){
+    alert("今のところ、間違えた問題はありません。");
+    return;
+  }
+  reviewMode = true;
+  currentQIdx = 0;
+  renderSidebar();
+  loadQuestion(0);
+  document.getElementById("calendar-title").innerText = "間違えた問題だけ復習中";
+}
+function makeWritingPrompt(){
+  const qs = currentQuestions();
+  const q = qs[currentQIdx];
+  const answer = document.getElementById("writing-answer").value.trim();
+  if(!answer){alert("先に英文を書いてください。"); return;}
+  const prompt = `あなたは英検準2級のライティング添削者です。以下の英作文を、英検準2級の基準に合わせて添削してください。
+
+【問題】
+${q.q}
+
+【受験者の解答】
+${answer}
+
+【添削してほしい内容】
+1. 内容が問題の指示に合っているか
+2. 文法ミス
+3. 語彙の不自然さ
+4. 準2級としてより自然な表現
+5. 何点くらいを目安にできそうか
+6. 最後に、書き直し例を1つ示してください
+
+中学生にも分かるように、日本語でやさしく説明してください。`;
+  document.getElementById("prompt-output").innerText = prompt;
+}
+function copyPrompt(){
+  const text = document.getElementById("prompt-output").innerText;
+  if(!text){alert("先に添削プロンプトを作成してください。"); return;}
+  navigator.clipboard.writeText(text).then(()=>alert("コピーしました。ChatGPTに貼り付けて使えます。"));
+}
+function resetAll(){
+  if(confirm("学習記録をすべてリセットしますか？")){
+    localStorage.removeItem(STORAGE_KEY);
+    state = {answers:{}, dayDone:{}};
+    reviewMode = false;
+    renderAll();
+  }
+}
+
+init();
+</script>
+
+</body></html>
